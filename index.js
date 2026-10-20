@@ -21,12 +21,18 @@ const pool = new Pool({
     port: 5432,
 })
 
-// Endpoint GET dasar
+// Endpoint GET dengan Error Handling & Console Log
 app.get('/', (req, res) => {
+    console.log("TEST DATA :");
     pool.query('SELECT * FROM biodata')
         .then(testData => {
+            console.log(testData);
             res.send(testData.rows);
         })
+        .catch((err) => {
+            console.error(err);
+            res.status(500).send('Internal Server Error');
+        });
 })
 
 app.listen(port, () => {
