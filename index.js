@@ -13,6 +13,15 @@ app.use(
     })
 )
 
+// Konfigurasi Database PostgreSQL
+const pool = new Pool({
+    user: 'postgres',
+    host: 'localhost',
+    database: 'mahasiswa',
+    password: 'Ndaadaobay27',
+    port: 5432,
+})
+
 // Jalankan Web Server Express
 app.listen(port, () => {
     console.log(`App is running on port ${port}.`);
