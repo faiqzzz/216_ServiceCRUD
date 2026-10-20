@@ -21,7 +21,6 @@ const pool = new Pool({
     port: 5432,
 })
 
-// Endpoint GET dengan Error Handling & Console Log
 app.get('/', (req, res) => {
     console.log("TEST DATA :");
     pool.query('SELECT * FROM biodata')
@@ -34,6 +33,21 @@ app.get('/', (req, res) => {
             res.status(500).send('Internal Server Error');
         });
 })
+
+// Endpoint POST ditambahkan di sini
+app.post('/biodata', (req, res) => {
+  const { id, nama, nim, kelas } = req.body;
+
+  pool.query(
+    'INSERT INTO biodata (id, nama, nim, kelas) VALUES ($1, $2, $3, $4) RETURNING *',
+    [id, nama, nim, kelas]
+  )
+    .then(result => res.json(result.rows[0]))
+    .catch(err => {
+      console.error(err);
+      res.status(500).json({ error: err.message });
+    });
+});
 
 app.listen(port, () => {
     console.log(`App is running on port ${port}.`);
