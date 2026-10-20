@@ -13,7 +13,6 @@ app.use(
     })
 )
 
-// Konfigurasi Database PostgreSQL
 const pool = new Pool({
     user: 'postgres',
     host: 'localhost',
@@ -22,7 +21,14 @@ const pool = new Pool({
     port: 5432,
 })
 
-// Jalankan Web Server Express
+// Endpoint GET dasar
+app.get('/', (req, res) => {
+    pool.query('SELECT * FROM biodata')
+        .then(testData => {
+            res.send(testData.rows);
+        })
+})
+
 app.listen(port, () => {
     console.log(`App is running on port ${port}.`);
 })
